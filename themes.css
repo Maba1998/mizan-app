@@ -1,0 +1,333 @@
+/* ميزان — الثيمات.
+   كل ثيم يعيد تعريف رموز التصميم (--ds-*) على مستوى html، فتتغيّر كل الشاشات
+   دون لمس بنية التطبيق أو بياناته. الثيم الافتراضي «فاتح» هو نفسه المستخدم في tokens.css. */
+
+html[data-theme='light'] {
+    color-scheme: light;
+    --ds-background-1: #ffffff;
+    --ds-background-2: #fdfcfb;
+    --ds-foreground-1: #4d3533;
+    --ds-foreground-2: rgb(77 53 51 / 0.7);
+    --ds-foreground-3: rgb(77 53 51 / 0.5);
+    --ds-foreground-4: rgb(77 53 51 / 0.2);
+    --ds-foreground-5: rgb(77 53 51 / 0.05);
+    --ds-hairline: rgb(77 53 51 / 0.1);
+    --ds-muted: #f6f2ef;
+    --ds-on-primary: #fdfcfb;
+    --ds-terracotta: #c95f5b;
+    --ds-seafoam: #7f9c7d;
+    --ds-ochre: #d8b76a;
+    --ds-mint: #c0e1dc;
+    --ds-olive: #a8af6d;
+    --th-good: #2f6f5f;
+    --th-warn: #8a6512;
+    --th-bad: #a33230;
+    --mz-hero: linear-gradient(150deg, #fbf6f1 0%, #f4ece4 55%, #efe6dd 100%);
+    --mz-chip: rgb(255 255 255 / 0.6);
+    --mz-chip-strong: rgb(255 255 255 / 0.66);
+    --mz-shadow-soft: 0 1px 2px rgb(77 53 51 / 0.12);
+    --mz-owe-ink: #8f3a36;
+    --mz-impact-ink: #6f5316;
+}
+
+/* ليلي: خلفيات داكنة دافئة، نفس الهوية التراكوتا بدرجة أفتح للقراءة */
+html[data-theme='dark'] {
+    color-scheme: dark;
+    --ds-background-1: #211d1a;
+    --ds-background-2: #171412;
+    --ds-foreground-1: #f2e9e2;
+    --ds-foreground-2: rgb(242 233 226 / 0.72);
+    --ds-foreground-3: rgb(242 233 226 / 0.52);
+    --ds-foreground-4: rgb(242 233 226 / 0.26);
+    --ds-foreground-5: rgb(242 233 226 / 0.06);
+    --ds-hairline: rgb(242 233 226 / 0.13);
+    --ds-muted: #2a2521;
+    --ds-on-primary: #171412;
+    --ds-terracotta: #e0837b;
+    --ds-seafoam: #8fb59b;
+    --ds-ochre: #d9b96e;
+    --ds-mint: #a9d8d2;
+    --ds-olive: #b3bb7a;
+    --th-good: #7ec6a9;
+    --th-warn: #e6c27a;
+    --th-bad: #f08a90;
+    --mz-hero: linear-gradient(150deg, #272119 0%, #221d18 55%, #1c1815 100%);
+    --mz-chip: rgb(255 255 255 / 0.07);
+    --mz-chip-strong: rgb(255 255 255 / 0.09);
+    --mz-shadow-soft: 0 1px 2px rgb(0 0 0 / 0.5);
+    --mz-owe-ink: #f0a6a2;
+    --mz-impact-ink: #e6c98a;
+}
+
+/* رمل: ورقي دافئ بلون الرمل، لمسة كهرمانية */
+html[data-theme='sand'] {
+    color-scheme: light;
+    --ds-background-1: #fffdf7;
+    --ds-background-2: #f6efe2;
+    --ds-foreground-1: #4a3a26;
+    --ds-foreground-2: rgb(74 58 38 / 0.72);
+    --ds-foreground-3: rgb(74 58 38 / 0.52);
+    --ds-foreground-4: rgb(74 58 38 / 0.22);
+    --ds-foreground-5: rgb(74 58 38 / 0.05);
+    --ds-hairline: rgb(74 58 38 / 0.13);
+    --ds-muted: #f0e7d6;
+    --ds-on-primary: #fffdf7;
+    --ds-terracotta: #b1732e;
+    --ds-seafoam: #7d9068;
+    --ds-ochre: #c9a24f;
+    --ds-mint: #cfe0cd;
+    --ds-olive: #a8a75f;
+    --th-good: #5f7a4f;
+    --th-warn: #8a6512;
+    --th-bad: #a3452f;
+    --mz-hero: linear-gradient(150deg, #fdf6e8 0%, #f6ecda 55%, #efe2cc 100%);
+    --mz-chip: rgb(255 255 255 / 0.72);
+    --mz-chip-strong: rgb(255 255 255 / 0.78);
+    --mz-shadow-soft: 0 1px 2px rgb(74 58 38 / 0.14);
+    --mz-owe-ink: #94402c;
+    --mz-impact-ink: #7a5a14;
+}
+
+/* بحر: أزرق مخضرّ بارد ونظيف */
+html[data-theme='sea'] {
+    color-scheme: light;
+    --ds-background-1: #ffffff;
+    --ds-background-2: #eef3f6;
+    --ds-foreground-1: #21343c;
+    --ds-foreground-2: rgb(33 52 60 / 0.72);
+    --ds-foreground-3: rgb(33 52 60 / 0.52);
+    --ds-foreground-4: rgb(33 52 60 / 0.2);
+    --ds-foreground-5: rgb(33 52 60 / 0.05);
+    --ds-hairline: rgb(33 52 60 / 0.12);
+    --ds-muted: #e6eef2;
+    --ds-on-primary: #ffffff;
+    --ds-terracotta: #2f7d8c;
+    --ds-seafoam: #6f9f92;
+    --ds-ochre: #cfae62;
+    --ds-mint: #bfdfe2;
+    --ds-olive: #97ac86;
+    --th-good: #2f6f5f;
+    --th-warn: #8a6512;
+    --th-bad: #a3323b;
+    --mz-hero: linear-gradient(150deg, #f4fafb 0%, #e9f2f5 55%, #dfeaee 100%);
+    --mz-chip: rgb(255 255 255 / 0.72);
+    --mz-chip-strong: rgb(255 255 255 / 0.78);
+    --mz-shadow-soft: 0 1px 2px rgb(33 52 60 / 0.12);
+    --mz-owe-ink: #96414a;
+    --mz-impact-ink: #6f5316;
+}
+
+/* غروب: بنفسجي هادئ */
+html[data-theme='dusk'] {
+    color-scheme: light;
+    --ds-background-1: #fffdfe;
+    --ds-background-2: #f5eff4;
+    --ds-foreground-1: #3a2b3c;
+    --ds-foreground-2: rgb(58 43 60 / 0.72);
+    --ds-foreground-3: rgb(58 43 60 / 0.52);
+    --ds-foreground-4: rgb(58 43 60 / 0.2);
+    --ds-foreground-5: rgb(58 43 60 / 0.05);
+    --ds-hairline: rgb(58 43 60 / 0.12);
+    --ds-muted: #efe6ee;
+    --ds-on-primary: #fffdfe;
+    --ds-terracotta: #8b5f9e;
+    --ds-seafoam: #7f9a86;
+    --ds-ochre: #cfae62;
+    --ds-mint: #d8c9dd;
+    --ds-olive: #a3ac7c;
+    --th-good: #4f7a6a;
+    --th-warn: #8a6512;
+    --th-bad: #a3324f;
+    --mz-hero: linear-gradient(150deg, #fbf3f8 0%, #f3e8f1 55%, #eadde9 100%);
+    --mz-chip: rgb(255 255 255 / 0.72);
+    --mz-chip-strong: rgb(255 255 255 / 0.78);
+    --mz-shadow-soft: 0 1px 2px rgb(58 43 60 / 0.12);
+    --mz-owe-ink: #8f3350;
+    --mz-impact-ink: #6f5316;
+}
+
+/* الألوان المثبّتة داخل مكوّنات التطبيق تُعاد تعريفها هنا لتتبع الثيم */
+html[data-theme] .mz-app {
+    --mz-good: var(--th-good);
+    --mz-warn: var(--th-warn);
+    --mz-bad: var(--th-bad);
+}
+
+html[data-theme] .mz-hero {
+    background: var(--mz-hero);
+}
+
+html[data-theme] .mz-tag {
+    background: var(--mz-chip);
+}
+
+html[data-theme] .mz-accchip {
+    background: var(--mz-chip-strong);
+}
+
+html[data-theme] .mz-seg.is-active {
+    box-shadow: var(--mz-shadow-soft);
+}
+
+html[data-theme] .mz-badge.is-owe {
+    color: var(--mz-owe-ink);
+}
+
+html[data-theme] .mz-impact-tag.is-on {
+    color: var(--mz-impact-ink);
+}
+
+/* زرّ المظهر ولوحته */
+.mz-shell-head.mz-has-theme {
+    position: relative;
+}
+
+.mz-theme {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 0;
+    z-index: 40;
+    font-family: var(--ds-font-text);
+}
+
+.mz-theme--float {
+    position: fixed;
+    inset-inline-end: 12px;
+    inset-block-start: 12px;
+}
+
+.mz-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--ds-hairline);
+    background: var(--ds-bg1);
+    color: var(--ds-ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    box-shadow: var(--mz-shadow-soft);
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.mz-theme-btn:hover,
+.mz-theme-btn[aria-expanded='true'] {
+    color: var(--ds-ink);
+    border-color: var(--ds-ink-4);
+}
+
+.mz-theme-btn:focus-visible {
+    outline: 2px solid var(--ds-terracotta);
+    outline-offset: 2px;
+}
+
+.mz-theme-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.mz-theme-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+    border: 1px solid var(--ds-hairline);
+}
+
+.mz-theme-panel {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: calc(100% + 8px);
+    width: 236px;
+    max-width: calc(100vw - 28px);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--ds-hairline);
+    background: var(--ds-bg1);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.14), 0 1px 3px rgb(0 0 0 / 0.08);
+    display: grid;
+    gap: 2px;
+}
+
+.mz-theme-panel[hidden] {
+    display: none;
+}
+
+.mz-theme-head {
+    margin: 2px 8px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ds-ink-3);
+    letter-spacing: 0.02em;
+}
+
+.mz-theme-opt {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ds-ink);
+    font-family: inherit;
+    font-size: 13px;
+    text-align: start;
+    cursor: pointer;
+}
+
+.mz-theme-opt:hover {
+    background: var(--ds-muted);
+}
+
+.mz-theme-opt[aria-checked='true'] {
+    background: var(--ds-muted);
+    font-weight: 700;
+}
+
+.mz-theme-opt:focus-visible {
+    outline: 2px solid var(--ds-terracotta);
+    outline-offset: -2px;
+}
+
+.mz-theme-opt .mz-theme-dot {
+    width: 11px;
+    height: 11px;
+}
+
+.mz-theme-name {
+    flex: 1;
+}
+
+.mz-theme-check {
+    font-size: 12px;
+    color: var(--ds-terracotta);
+    opacity: 0;
+}
+
+.mz-theme-opt[aria-checked='true'] .mz-theme-check {
+    opacity: 1;
+}
+
+@media (max-width: 480px) {
+    .mz-theme-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+
+    .mz-theme-panel {
+        width: 214px;
+    }
+}
+
+@media print {
+    .mz-theme {
+        display: none !important;
+    }
+}
