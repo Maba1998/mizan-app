@@ -1,7 +1,8 @@
 /* ميزان — عامل الخدمة: يحفظ هيكل التطبيق للعمل دون اتصال.
-   التنقّل وملفات الهيكل غير المبصومة (الثيمات، المانيفست) تُقرأ من الشبكة أولاً،
+   التنقّل وملفات الهيكل غير المبصومة (الثيمات، المانيفست) تُقرأ من الشبكة أولاً
+   مع تجاوز ذاكرة المتصفح، حتى تصل التحديثات إلى النسخ المثبّتة من أول فتح.
    والأصول المبنيّة (بأسماء تحمل بصمة) تُقرأ من الذاكرة أولاً. */
-const CACHE = 'mizan-shell-v2';
+const CACHE = 'mizan-shell-v3';
 const SHELL = [
     './',
     './index.html',
@@ -20,11 +21,24 @@ function isNetworkFirst(request) {
     return NETWORK_FIRST.some((entry) => entry === path || entry === '.' + path);
 }
 
+function fetchFresh(request) {
+    /* cache: 'reload' يتجاوز ذاكرة المتصفح وطلب الشبكة الحقيقي، وإلا بقي HTML قديم */
+    return fetch(request, { cache: 'reload' });
+}
+
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches
             .open(CACHE)
-            .then((cache) => cache.addAll(SHELL))
+            .then((cache) =>
+                Promise.all(
+                    SHELL.map((url) =>
+                        fetchFresh(url)
+                            .then((response) => (response.ok ? cache.put(url, response) : null))
+                            .catch(() => null),
+                    ),
+                ),
+            )
             .then(() => self.skipWaiting())
             .catch(() => self.skipWaiting()),
     );
@@ -47,7 +61,7 @@ self.addEventListener('fetch', (event) => {
 
     if (request.mode === 'navigate' || isNetworkFirst(request)) {
         event.respondWith(
-            fetch(request)
+            fetchFresh(request)
                 .then((response) => {
                     const copy = response.clone();
                     caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
