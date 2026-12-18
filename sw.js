@@ -1,7 +1,24 @@
 /* ميزان — عامل الخدمة: يحفظ هيكل التطبيق للعمل دون اتصال.
-   التنقّل يقرأ الشبكة أولاً، والأصول المبنيّة (بأسماء تحمل بصمة) تُقرأ من الذاكرة أولاً. */
-const CACHE = 'mizan-shell-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon-180.png'];
+   التنقّل وملفات الهيكل غير المبصومة (الثيمات، المانيفست) تُقرأ من الشبكة أولاً،
+   والأصول المبنيّة (بأسماء تحمل بصمة) تُقرأ من الذاكرة أولاً. */
+const CACHE = 'mizan-shell-v2';
+const SHELL = [
+    './',
+    './index.html',
+    './manifest.webmanifest',
+    './themes.css',
+    './theme.js',
+    './icon-192.png',
+    './icon-512.png',
+    './apple-touch-icon-180.png',
+];
+const NETWORK_FIRST = ['/', './index.html', './manifest.webmanifest', './themes.css', './theme.js', './sw.js'];
+
+function isNetworkFirst(request) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/^\/mizan-app/, '') || '/';
+    return NETWORK_FIRST.some((entry) => entry === path || entry === '.' + path);
+}
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
@@ -28,7 +45,7 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
-    if (request.mode === 'navigate') {
+    if (request.mode === 'navigate' || isNetworkFirst(request)) {
         event.respondWith(
             fetch(request)
                 .then((response) => {
